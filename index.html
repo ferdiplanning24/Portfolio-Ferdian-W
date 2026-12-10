@@ -45,10 +45,17 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,44px);margi
 /* about */
 .about{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
 .about p{margin:0 0 14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.stat b{display:block;font-family:var(--serif);font-size:34px;color:var(--teal);line-height:1}
-.stat span{font-size:13px;color:var(--grey)}
+.about{grid-template-columns:1fr;gap:28px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:#14233e;border:1px solid #14233e;border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;min-width:0;transition:transform .2s}
+.stat:hover{transform:translateY(-3px)}
+.stat .stat-label{font-size:11px;line-height:1.4;letter-spacing:.09em;font-weight:700;color:#fff;min-height:32px;text-transform:uppercase}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(58px,7vw,88px);font-weight:700;color:#FFD052;line-height:1.08;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:8px 0 14px}
+.stat b:after{content:"";display:block;width:32px;height:3px;background:#FFD052;margin-top:12px}
+.stat .stat-description{font-size:13px;line-height:1.55;color:#dce3ed}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stats{gap:10px}.stat{padding:16px 12px}.stat b{font-size:clamp(44px,13vw,68px)}.stat .stat-label{font-size:10px}.stat .stat-description{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.stat{transition:none}.stat:hover{transform:none}}
 
 /* focus cards */
 .focus{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -189,11 +196,11 @@ footer a{color:var(--mint-l);overflow-wrap:anywhere}
       <p>I am an urban and regional planner from Institut Teknologi Sepuluh Nopember (ITS), with a GPA of 3.66 out of 4.00. Over the past two years I have worked on smart city masterplans, settlement and spatial planning, and investment feasibility studies for local governments in Indonesia.</p>
       <p>I work across the full cycle of a planning document: collecting and mapping spatial data, analysing it, drafting the report, and presenting it to government stakeholders. I also write regularly, from news and editorial pieces to content for planning audiences.</p>
     </div>
-    <div class="stats">
-      <div class="stat"><b>2+</b><span>years in planning consultancy</span></div>
-      <div class="stat"><b>4</b><span>smart city masterplans contributed to, including Bogor Regency 2025–2029</span></div>
-      <div class="stat"><b>16+</b><span>projects contributed to across planning, research, GIS and smart city development</span></div>
-      <div class="stat"><b>3</b><span>olympiad awards in geography, 2019–2020</span></div>
+    <div class="stats" aria-label="Career highlights">
+      <div class="stat"><span class="stat-label">EXPERIENCE</span><b>2+</b><span class="stat-description">Years of professional experience in urban planning and consultancy.</span></div>
+      <div class="stat"><span class="stat-label">SMART CITY MASTERPLANS</span><b>4</b><span class="stat-description">Smart city masterplans contributed to, including Bogor Regency 2025–2029.</span></div>
+      <div class="stat"><span class="stat-label">GEOGRAPHY OLYMPIADS</span><b>3</b><span class="stat-description">Awards earned in competitive geography olympiads, 2019–2020.</span></div>
+      <div class="stat"><span class="stat-label">PROJECTS</span><b>16+</b><span class="stat-description">Projects spanning planning, research, GIS, and smart city development.</span></div>
     </div>
   </div>
 </section>
@@ -519,5 +526,28 @@ footer a{color:var(--mint-l);overflow-wrap:anywhere}
   </div>
 </footer>
 
+<script>
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      const el = entry.target;
+      const final = el.textContent;
+      const target = parseInt(final, 10);
+      const suffix = final.endsWith('+') ? '+' : '';
+      let start;
+      function tick(now) {
+        if (start === undefined) start = now;
+        const p = Math.min((now - start) / 850, 1);
+        el.textContent = p === 1 ? final : Math.floor(target * (1 - Math.pow(1 - p, 3))) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, {threshold: 0.35});
+  document.querySelectorAll('.stats .stat b').forEach(el => observer.observe(el));
+}
+</script>
 </body>
 </html>
