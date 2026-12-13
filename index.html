@@ -162,6 +162,14 @@ footer a{color:var(--mint-l);overflow-wrap:anywhere}
 @media(max-width:700px){#experience .item{grid-template-columns:minmax(0,1fr) 104px;gap:14px}#experience .experience-logo{width:104px;height:88px}#experience .experience-logo.emblem img{max-width:66px;max-height:72px}#experience .experience-logo.wordmark img{width:100px}#experience .experience-logo.citiasia img{width:125px;height:125px}}
 @media(max-width:420px){#experience .item{grid-template-columns:minmax(0,1fr) 74px;gap:10px;padding:16px 12px}#experience .experience-logo{width:74px;height:72px}#experience .experience-logo.emblem img{max-width:54px;max-height:58px}#experience .experience-logo.wordmark img{width:72px}#experience .experience-logo.citiasia img{width:90px;height:90px}}
 
+/* Paired local government emblems */
+#experience .experience-logo.logo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px}
+#experience .logo-pair .logo-slot{display:flex;align-items:center;justify-content:center;min-width:0;height:100%}
+#experience .logo-pair .logo-slot img{width:100%;height:80px;max-width:100%;max-height:80px;object-fit:contain}
+#experience .logo-pair .logo-fallback{font-size:10px;padding:0;overflow-wrap:anywhere}
+@media(max-width:700px){#experience .experience-logo.logo-pair{gap:5px;padding:4px}#experience .logo-pair .logo-slot img{height:64px;max-height:64px}}
+@media(max-width:420px){#experience .experience-logo.logo-pair{gap:4px;padding:3px}#experience .logo-pair .logo-slot img{height:48px;max-height:48px}}
+
 </style>
 </head>
 <body>
@@ -296,9 +304,15 @@ footer a{color:var(--mint-l);overflow-wrap:anywhere}
             <li>Pre-Feasibility Study for the I-PRO investment projects in Madiun Regency, assessing four regional assets across legal, technical, market, socio-economic, environmental, and financial aspects.</li>
           </ul>
         </div>
-        <div class="experience-logo emblem">
-          <img src="https://madiunkota.go.id/image/Lambang_Kota_Madiun.png" alt="Pemerintah Kota Madiun" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-          <span class="logo-fallback" hidden>Pemerintah Kota Madiun</span>
+        <div class="experience-logo emblem logo-pair">
+          <div class="logo-slot">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Seal_of_the_City_of_Madiun.svg" alt="Pemerintah Kota Madiun" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <span class="logo-fallback" hidden>Kota Madiun</span>
+          </div>
+          <div class="logo-slot">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Seal_of_Madiun_Regency.svg" alt="Pemerintah Kabupaten Madiun" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <span class="logo-fallback" hidden>Kabupaten Madiun</span>
+          </div>
         </div>
       </div>
       <div class="item">
