@@ -147,6 +147,21 @@ footer a{color:var(--mint-l);overflow-wrap:anywhere}
   .gis{padding:30px 22px}
   section{padding:56px 0}
 }
+
+/* Institution marks in Work History */
+#experience .item{display:grid;grid-template-columns:minmax(0,1fr) 160px;align-items:center;gap:24px}
+#experience .experience-copy{min-width:0}
+#experience .experience-logo{position:relative;width:160px;height:108px;display:flex;align-items:center;justify-content:center;justify-self:end;overflow:hidden;border-radius:12px;background:#fff}
+#experience .experience-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+#experience .experience-logo.emblem img{max-width:88px;max-height:88px}
+#experience .experience-logo.wordmark img{width:150px;max-height:108px}
+#experience .experience-logo.citiasia img{width:188px;height:188px;max-width:none;max-height:none;flex-shrink:0}
+#experience .experience-logo img[hidden],#experience .logo-fallback[hidden]{display:none}
+#experience .logo-fallback{font-size:12px;font-weight:600;text-align:center;padding:8px;color:#253b58}
+#experience .logo-credit{position:absolute;bottom:3px;right:6px;color:#64748b;font-size:11px;text-decoration:none}
+@media(max-width:700px){#experience .item{grid-template-columns:minmax(0,1fr) 104px;gap:14px}#experience .experience-logo{width:104px;height:88px}#experience .experience-logo.emblem img{max-width:66px;max-height:72px}#experience .experience-logo.wordmark img{width:100px}#experience .experience-logo.citiasia img{width:125px;height:125px}}
+@media(max-width:420px){#experience .item{grid-template-columns:minmax(0,1fr) 74px;gap:10px;padding:16px 12px}#experience .experience-logo{width:74px;height:72px}#experience .experience-logo.emblem img{max-width:54px;max-height:58px}#experience .experience-logo.wordmark img{width:72px}#experience .experience-logo.citiasia img{width:90px;height:90px}}
+
 </style>
 </head>
 <body>
@@ -225,77 +240,125 @@ footer a{color:var(--mint-l);overflow-wrap:anywhere}
     <p class="lead">Roles across consulting, AI model development, government-linked planning work, and laboratory research.</p>
     <div class="timeline">
       <div class="item">
-        <div class="when">DEC 2026 – PRESENT</div>
-        <h3>Subject Matter Expert (SME) – Environment, Policy &amp; Urban Research</h3>
-        <div class="org">DataForce by TransPerfect</div>
-        <ul>
-          <li>Apply urban planning, environmental, and policy expertise to AI model development.</li>
-          <li>Develop real-world professional scenarios, analytical tasks, and evaluation criteria.</li>
-          <li>Evaluate AI-generated outputs for domain accuracy, analytical reasoning, and professional relevance.</li>
-        </ul>
+        <div class="experience-copy">
+          <div class="when">DEC 2026 – PRESENT</div>
+          <h3>Subject Matter Expert (SME) – Environment, Policy &amp; Urban Research</h3>
+          <div class="org">DataForce by TransPerfect</div>
+          <ul>
+            <li>Apply urban planning, environmental, and policy expertise to AI model development.</li>
+            <li>Develop real-world professional scenarios, analytical tasks, and evaluation criteria.</li>
+            <li>Evaluate AI-generated outputs for domain accuracy, analytical reasoning, and professional relevance.</li>
+          </ul>
+        </div>
+        <div class="experience-logo wordmark">
+          <img src="https://transynk.com/wp-content/uploads/2021/10/logo_transperfect-1.png" alt="TransPerfect" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>TransPerfect</span>
+        </div>
       </div>
       <div class="item">
-        <div class="when">FEB 2026 – PRESENT</div>
-        <h3>Associate Consultant</h3>
-        <div class="org">Citiasia, Inc.</div>
-        <ul>
-          <li>Analyst for the Bogor Regency Smart City Masterplan 2025–2029.</li>
-          <li>Smart city readiness analysis, innovation mapping, and SWOT and TOWS strategy formulation.</li>
-        </ul>
+        <div class="experience-copy">
+          <div class="when">FEB 2026 – PRESENT</div>
+          <h3>Associate Consultant</h3>
+          <div class="org">Citiasia, Inc.</div>
+          <ul>
+            <li>Analyst for the Bogor Regency Smart City Masterplan 2025–2029.</li>
+            <li>Smart city readiness analysis, innovation mapping, and SWOT and TOWS strategy formulation.</li>
+          </ul>
+        </div>
+        <div class="experience-logo citiasia">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Logo_Citiasia.png" alt="Citiasia, Inc." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>Citiasia, Inc.</span><a class="logo-credit" href="https://commons.wikimedia.org/wiki/File:Logo_Citiasia.png" target="_blank" rel="noopener noreferrer" title="Logo Citiasia by Fitrah kautsar, Wikimedia Commons, CC BY-SA 4.0; original unmodified image" aria-label="Citiasia logo source and license">ⓘ</a>
+        </div>
       </div>
       <div class="item">
-        <div class="when">FEB 2025 – FEB 2026</div>
-        <h3>Junior Analyst</h3>
-        <div class="org">Citiasia, Inc.</div>
-        <ul>
-          <li>Key consultant for Books I–IV of the Bogor Regency Smart City Masterplan.</li>
-          <li>Technical assistance on smart city implementation to Magetan Regency, Bogor Regency, and Blitar City.</li>
-          <li>Policy brief synchronizing the Digital Government (Pemdi) programme with smart city implementation.</li>
-        </ul>
+        <div class="experience-copy">
+          <div class="when">FEB 2025 – FEB 2026</div>
+          <h3>Junior Analyst</h3>
+          <div class="org">Citiasia, Inc.</div>
+          <ul>
+            <li>Key consultant for Books I–IV of the Bogor Regency Smart City Masterplan.</li>
+            <li>Technical assistance on smart city implementation to Magetan Regency, Bogor Regency, and Blitar City.</li>
+            <li>Policy brief synchronizing the Digital Government (Pemdi) programme with smart city implementation.</li>
+          </ul>
+        </div>
+        <div class="experience-logo citiasia">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Logo_Citiasia.png" alt="Citiasia, Inc." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>Citiasia, Inc.</span><a class="logo-credit" href="https://commons.wikimedia.org/wiki/File:Logo_Citiasia.png" target="_blank" rel="noopener noreferrer" title="Logo Citiasia by Fitrah kautsar, Wikimedia Commons, CC BY-SA 4.0; original unmodified image" aria-label="Citiasia logo source and license">ⓘ</a>
+        </div>
       </div>
       <div class="item">
-        <div class="when">AUG 2024 – DEC 2025</div>
-        <h3>Urban and Regional Planning Expert (Individual Consultant)</h3>
-        <div class="org">In collaboration with ITS</div>
-        <ul>
-          <li>Maps and data analysis for the Madiun City Settlement Area Plan (RKP, 2024) and the Madiun City RP3KP (2024).</li>
-          <li>Pre-Feasibility Study for the I-PRO investment projects in Madiun Regency, assessing four regional assets across legal, technical, market, socio-economic, environmental, and financial aspects.</li>
-        </ul>
+        <div class="experience-copy">
+          <div class="when">AUG 2024 – DEC 2025</div>
+          <h3>Urban and Regional Planning Expert (Individual Consultant)</h3>
+          <div class="org">In collaboration with ITS</div>
+          <ul>
+            <li>Maps and data analysis for the Madiun City Settlement Area Plan (RKP, 2024) and the Madiun City RP3KP (2024).</li>
+            <li>Pre-Feasibility Study for the I-PRO investment projects in Madiun Regency, assessing four regional assets across legal, technical, market, socio-economic, environmental, and financial aspects.</li>
+          </ul>
+        </div>
+        <div class="experience-logo emblem">
+          <img src="https://madiunkota.go.id/image/Lambang_Kota_Madiun.png" alt="Pemerintah Kota Madiun" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>Pemerintah Kota Madiun</span>
+        </div>
       </div>
       <div class="item">
-        <div class="when">AUG 2024 – FEB 2025</div>
-        <h3>Junior Analyst Intern</h3>
-        <div class="org">Citiasia, Inc.</div>
-        <ul>
-          <li>Smart City Masterplan documents for East Belitung, Belitung, and Purbalingga Regencies.</li>
-        </ul>
+        <div class="experience-copy">
+          <div class="when">AUG 2024 – FEB 2025</div>
+          <h3>Junior Analyst Intern</h3>
+          <div class="org">Citiasia, Inc.</div>
+          <ul>
+            <li>Smart City Masterplan documents for East Belitung, Belitung, and Purbalingga Regencies.</li>
+          </ul>
+        </div>
+        <div class="experience-logo citiasia">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Logo_Citiasia.png" alt="Citiasia, Inc." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>Citiasia, Inc.</span><a class="logo-credit" href="https://commons.wikimedia.org/wiki/File:Logo_Citiasia.png" target="_blank" rel="noopener noreferrer" title="Logo Citiasia by Fitrah kautsar, Wikimedia Commons, CC BY-SA 4.0; original unmodified image" aria-label="Citiasia logo source and license">ⓘ</a>
+        </div>
       </div>
       <div class="item">
-        <div class="when">FEB 2023 – JUL 2023</div>
-        <h3>RDTR Drafting Team Member</h3>
-        <div class="org">Dinas PUPR Kabupaten Magetan · INSPIRING Kampus Merdeka Internship</div>
-        <ul>
-          <li>Contributed to RDTR contents: academic paper, zoning regulation, spatial pattern and structure plans, and RDTR maps.</li>
-          <li>Demographic, socio-economic, and territorial analysis for the Karangrejo Subdistrict RDTR.</li>
-        </ul>
+        <div class="experience-copy">
+          <div class="when">FEB 2023 – JUL 2023</div>
+          <h3>RDTR Drafting Team Member</h3>
+          <div class="org">Dinas PUPR Kabupaten Magetan · INSPIRING Kampus Merdeka Internship</div>
+          <ul>
+            <li>Contributed to RDTR contents: academic paper, zoning regulation, spatial pattern and structure plans, and RDTR maps.</li>
+            <li>Demographic, socio-economic, and territorial analysis for the Karangrejo Subdistrict RDTR.</li>
+          </ul>
+        </div>
+        <div class="experience-logo emblem">
+          <img src="https://pu.go.id/assets/front/img/summernote/68917b9e0dd7e.png" alt="Kementerian Pekerjaan Umum" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>Kementerian Pekerjaan Umum</span>
+        </div>
       </div>
       <div class="item">
-        <div class="when">2021 – 2023</div>
-        <h3>Field Surveyor and GIS Operator</h3>
-        <div class="org">Institut Teknologi Sepuluh Nopember · lecturer projects with local government agencies</div>
-        <ul>
-          <li>Spatial mapping of village assets in forest-zone areas for Magetan Regency (PPTPKH).</li>
-          <li>Interviews, FGDs, and location surveys; collection of primary and secondary data.</li>
-        </ul>
+        <div class="experience-copy">
+          <div class="when">2021 – 2023</div>
+          <h3>Field Surveyor and GIS Operator</h3>
+          <div class="org">Institut Teknologi Sepuluh Nopember · lecturer projects with local government agencies</div>
+          <ul>
+            <li>Spatial mapping of village assets in forest-zone areas for Magetan Regency (PPTPKH).</li>
+            <li>Interviews, FGDs, and location surveys; collection of primary and secondary data.</li>
+          </ul>
+        </div>
+        <div class="experience-logo emblem">
+          <img src="https://www.its.ac.id/dkpu/wp-content/uploads/sites/82/2022/01/Logo-DKPU-ITS-1-874x1024.png" alt="DKPU ITS" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>DKPU ITS</span>
+        </div>
       </div>
       <div class="item">
-        <div class="when">SEP 2022 – SEP 2023</div>
-        <h3>Laboratory Assistant</h3>
-        <div class="org">Regional, Coastal, and Environmental Development Laboratory, ITS</div>
-        <ul>
-          <li>Supported lecturers in project, research, and community engagement activities.</li>
-          <li>Assisted with technical and administrative work and teaching activities.</li>
-        </ul>
+        <div class="experience-copy">
+          <div class="when">SEP 2022 – SEP 2023</div>
+          <h3>Laboratory Assistant</h3>
+          <div class="org">Regional, Coastal, and Environmental Development Laboratory, ITS</div>
+          <ul>
+            <li>Supported lecturers in project, research, and community engagement activities.</li>
+            <li>Assisted with technical and administrative work and teaching activities.</li>
+          </ul>
+        </div>
+        <div class="experience-logo emblem">
+          <img src="https://www.its.ac.id/wp-content/uploads/sites/35/2018/03/Logo-PWK-Biru-Transparan-1.png" alt="Departemen PWK ITS" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>Departemen PWK ITS</span>
+        </div>
       </div>
     </div>
   </div>
